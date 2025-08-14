@@ -1,0 +1,13 @@
+[Unit]
+Description=Transcode Nexus container
+After=docker.service
+Requires=docker.service
+
+[Service]
+Restart=always
+ExecStart=/usr/bin/docker run --name transcode -p 127.0.0.1:5000:5000 transcode-nexus
+ExecStop=/usr/bin/docker stop transcode
+ExecStopPost=/usr/bin/docker rm transcode
+
+[Install]
+WantedBy=multi-user.target
